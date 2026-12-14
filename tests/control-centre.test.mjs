@@ -95,8 +95,7 @@ test("control centre functions keep anon and ordinary users out, even with Supab
         /permission denied/,
       );
       assert.equal(
-        (await as("authenticated", USER, `select * from ${table}`)).rows
-          .length,
+        (await as("authenticated", USER, `select * from ${table}`)).rows.length,
         0,
         `${table} is invisible to ordinary users`,
       );
@@ -140,11 +139,8 @@ test("a new animal becomes one proposal that an administrator edits, approves an
       "scanning again does not duplicate",
     );
     assert.equal(
-      (
-        await service(
-          "select * from control_claim_tasks('worker','agente:pc')",
-        )
-      ).rows.length,
+      (await service("select * from control_claim_tasks('worker','agente:pc')"))
+        .rows.length,
       0,
       "server-handled kinds are not given to the PC worker",
     );
@@ -179,7 +175,12 @@ test("a new animal becomes one proposal that an administrator edits, approves an
       "a finished task cannot receive a second proposal",
     );
     assert.equal(
-      (await admin("select control_review($1,'approve',null,'Texto revisto','ok') s", [proposal])).rows[0].s,
+      (
+        await admin(
+          "select control_review($1,'approve',null,'Texto revisto','ok') s",
+          [proposal],
+        )
+      ).rows[0].s,
       "approved",
     );
     const reviewed = (
@@ -195,12 +196,21 @@ test("a new animal becomes one proposal that an administrator edits, approves an
       "manual-channel proposals are never executed by the server",
     );
     await assert.rejects(
-      admin("select control_mark_executed($1,'javascript:alert(1)')", [proposal]),
+      admin("select control_mark_executed($1,'javascript:alert(1)')", [
+        proposal,
+      ]),
       /Invalid link/,
     );
-    await admin("select control_mark_executed($1,'https://instagram.com/p/abc')", [proposal]);
+    await admin(
+      "select control_mark_executed($1,'https://instagram.com/p/abc')",
+      [proposal],
+    );
     assert.equal(
-      (await db.query("select status from control_proposals where id=$1", [proposal])).rows[0].status,
+      (
+        await db.query("select status from control_proposals where id=$1", [
+          proposal,
+        ])
+      ).rows[0].status,
       "executed",
     );
     const audit = (
@@ -221,13 +231,20 @@ test("the kill switch stops claims and executions, and autonomy cannot exceed it
   try {
     await addAnimal("Pausado");
     await admin("select control_set_paused(true,'teste')");
-    assert.equal((await service("select control_scan_animals() n")).rows[0].n, 0);
     assert.equal(
-      (await service("select * from control_claim_tasks('server','servidor')")).rows.length,
+      (await service("select control_scan_animals() n")).rows[0].n,
+      0,
+    );
+    assert.equal(
+      (await service("select * from control_claim_tasks('server','servidor')"))
+        .rows.length,
       0,
     );
     await admin("select control_set_paused(false,null)");
-    assert.equal((await service("select control_scan_animals() n")).rows[0].n, 1);
+    assert.equal(
+      (await service("select control_scan_animals() n")).rows[0].n,
+      1,
+    );
     await assert.rejects(
       admin("select control_set_kind('social.new_animal','auto','server',20)"),
       /check constraint/,
@@ -238,14 +255,19 @@ test("the kill switch stops claims and executions, and autonomy cannot exceed it
       /check constraint/,
       "a kind only runs on the handlers that support it",
     );
-    await admin("select control_set_kind('social.new_animal','off','server',20)");
+    await admin(
+      "select control_set_kind('social.new_animal','off','server',20)",
+    );
     assert.equal(
-      (await service("select * from control_claim_tasks('server','servidor')")).rows.length,
+      (await service("select * from control_claim_tasks('server','servidor')"))
+        .rows.length,
       0,
       "switched-off kinds keep their queue but hand out nothing",
     );
     const change = (
-      await db.query("select detail from control_audit where action='kind.updated'")
+      await db.query(
+        "select detail from control_audit where action='kind.updated'",
+      )
     ).rows[0].detail;
     assert.equal(change.before.autonomy, "approve");
     assert.equal(change.after.autonomy, "off");
@@ -257,21 +279,28 @@ test("the kill switch stops claims and executions, and autonomy cannot exceed it
 test("a contact reply is drafted without the sender's email, approved, sent once and recorded on the request", async () => {
   const { db, service, admin } = await setup();
   try {
-    await admin("select control_set_kind('contact.reply','approve','worker',2)");
+    await admin(
+      "select control_set_kind('contact.reply','approve','worker',2)",
+    );
     const request = (
       await service(
         "select submit_partnership('Associação Patas','Ana Silva','ana@example.org','','goods','Ração','Podemos doar ração todos os meses.',true) id",
       )
     ).rows[0].id;
     const [task] = (
-      await service("select * from control_claim_tasks('worker','agente:pc',array['contact.reply'])")
+      await service(
+        "select * from control_claim_tasks('worker','agente:pc',array['contact.reply'])",
+      )
     ).rows;
     assert.equal(task.subject_id, request);
     const context = (
       await service("select control_task_context($1,'agente:pc') c", [task.id])
     ).rows[0].c;
     assert.equal(context.request.organization, "Associação Patas");
-    assert.ok(!JSON.stringify(context).includes("ana@example.org"), "the agent never sees the email address");
+    assert.ok(
+      !JSON.stringify(context).includes("ana@example.org"),
+      "the agent never sees the email address",
+    );
     await service(
       "select control_log_run($1,'agente:pc','qwen3.5:9b','ok',900,250,0,42000,null)",
       [task.id],
@@ -293,30 +322,52 @@ test("a contact reply is drafted without the sender's email, approved, sent once
     ).rows;
     assert.equal(execution.id, proposal);
     assert.equal(
-      (await service("select control_execution_target($1) t", [proposal])).rows[0].t.recipient,
+      (await service("select control_execution_target($1) t", [proposal]))
+        .rows[0].t.recipient,
       "ana@example.org",
     );
     assert.equal(
-      (await service("select control_finish_execution($1,false,null,'Email provider 500') s", [proposal])).rows[0].s,
+      (
+        await service(
+          "select control_finish_execution($1,false,null,'Email provider 500') s",
+          [proposal],
+        )
+      ).rows[0].s,
       "approved",
       "a failed send is retried",
     );
     await service("select * from control_claim_executions()");
     assert.equal(
-      (await service("select control_finish_execution($1,true,'re_123') s", [proposal])).rows[0].s,
+      (
+        await service("select control_finish_execution($1,true,'re_123') s", [
+          proposal,
+        ])
+      ).rows[0].s,
       "executed",
     );
     const events = (
-      await db.query("select body, internal, actor_id from contact_request_events where request_id=$1", [request])
+      await db.query(
+        "select body, internal, actor_id from contact_request_events where request_id=$1",
+        [request],
+      )
     ).rows;
     assert.deepEqual(events, [
-      { body: "Olá Ana, obrigado pelo contacto.", internal: false, actor_id: ADMIN },
+      {
+        body: "Olá Ana, obrigado pelo contacto.",
+        internal: false,
+        actor_id: ADMIN,
+      },
     ]);
     assert.equal(
-      (await db.query("select status from contact_requests where id=$1", [request])).rows[0].status,
+      (
+        await db.query("select status from contact_requests where id=$1", [
+          request,
+        ])
+      ).rows[0].status,
       "reviewing",
     );
-    const run = (await db.query("select kind, input_tokens from control_runs")).rows[0];
+    const run = (await db.query("select kind, input_tokens from control_runs"))
+      .rows[0];
     assert.deepEqual(run, { kind: "contact.reply", input_tokens: 900 });
   } finally {
     await db.close();
@@ -337,20 +388,29 @@ test("automatic mode approves pending proposals and the executor respects the da
           [subject, `test.auto:${subject}`],
         )
       ).rows[0].id;
-      await service("select * from control_claim_tasks('worker','agente:pc',array['test.auto'])");
+      await service(
+        "select * from control_claim_tasks('worker','agente:pc',array['test.auto'])",
+      );
       await service(
         "select control_submit_proposal($1,'agente:pc','Assunto','Corpo','{}','modelo')",
         [task],
       );
     }
-    assert.equal((await service("select control_auto_approve() n")).rows[0].n, 3);
+    assert.equal(
+      (await service("select control_auto_approve() n")).rows[0].n,
+      3,
+    );
     assert.equal(
       (await service("select * from control_claim_executions(10)")).rows.length,
       2,
       "only two executions per 24 hours",
     );
     assert.equal(
-      (await db.query("select count(*)::int n from control_audit where actor_type='system' and action='proposal.approved'")).rows[0].n,
+      (
+        await db.query(
+          "select count(*)::int n from control_audit where actor_type='system' and action='proposal.approved'",
+        )
+      ).rows[0].n,
       3,
     );
   } finally {
@@ -363,36 +423,60 @@ test("failed tasks back off, then give up after three attempts", async () => {
   try {
     await addAnimal("Teimoso");
     await service("select control_scan_animals()");
-    let [task] = (await service("select * from control_claim_tasks('server','servidor')")).rows;
+    let [task] = (
+      await service("select * from control_claim_tasks('server','servidor')")
+    ).rows;
     assert.equal(
-      (await service("select control_fail_task($1,'servidor','timeout') s", [task.id])).rows[0].s,
+      (
+        await service("select control_fail_task($1,'servidor','timeout') s", [
+          task.id,
+        ])
+      ).rows[0].s,
       "queued",
     );
     assert.equal(
-      (await service("select * from control_claim_tasks('server','servidor')")).rows.length,
+      (await service("select * from control_claim_tasks('server','servidor')"))
+        .rows.length,
       0,
       "the retry waits for its backoff",
     );
     for (const expected of ["queued", "failed"]) {
-      await db.query("update control_tasks set available_at=now() where id=$1", [task.id]);
-      [task] = (await service("select * from control_claim_tasks('server','servidor')")).rows;
+      await db.query(
+        "update control_tasks set available_at=now() where id=$1",
+        [task.id],
+      );
+      [task] = (
+        await service("select * from control_claim_tasks('server','servidor')")
+      ).rows;
       assert.equal(
-        (await service("select control_fail_task($1,'servidor','timeout') s", [task.id])).rows[0].s,
+        (
+          await service("select control_fail_task($1,'servidor','timeout') s", [
+            task.id,
+          ])
+        ).rows[0].s,
         expected,
       );
     }
     const animal = await addAnimal("Retirado");
     await service("select control_scan_animals()");
-    [task] = (await service("select * from control_claim_tasks('server','servidor')")).rows;
+    [task] = (
+      await service("select * from control_claim_tasks('server','servidor')")
+    ).rows;
     assert.equal(task.subject_id, animal);
     await db.query("update animais set status='adotado' where id=$1", [animal]);
     assert.equal(
-      (await service("select control_task_context($1,'servidor') c", [task.id])).rows[0].c,
+      (await service("select control_task_context($1,'servidor') c", [task.id]))
+        .rows[0].c,
       null,
       "an animal that is no longer available yields no context",
     );
     assert.equal(
-      (await service("select control_fail_task($1,'servidor','Subject unavailable',false) s", [task.id])).rows[0].s,
+      (
+        await service(
+          "select control_fail_task($1,'servidor','Subject unavailable',false) s",
+          [task.id],
+        )
+      ).rows[0].s,
       "cancelled",
     );
   } finally {
