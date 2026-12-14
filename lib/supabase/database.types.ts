@@ -623,6 +623,344 @@ export type Database = {
           },
         ];
       };
+      control_audit: {
+        Row: {
+          id: number;
+          actor_type: string;
+          actor_id: string | null;
+          actor_name: string | null;
+          action: string;
+          entity: string;
+          entity_id: string;
+          detail: Json;
+          created_at: string;
+        };
+        Insert: {
+          id?: number;
+          actor_type: string;
+          actor_id?: string | null;
+          actor_name?: string | null;
+          action: string;
+          entity: string;
+          entity_id: string;
+          detail?: Json;
+          created_at?: string;
+        };
+        Update: {
+          id?: number;
+          actor_type?: string;
+          actor_id?: string | null;
+          actor_name?: string | null;
+          action?: string;
+          entity?: string;
+          entity_id?: string;
+          detail?: Json;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "control_audit_actor_id_fkey";
+            columns: ["actor_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      control_kinds: {
+        Row: {
+          kind: string;
+          channel: string;
+          handlers: string[];
+          handler: string;
+          max_autonomy: string;
+          autonomy: string;
+          daily_limit: number;
+          updated_by: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          kind: string;
+          channel: string;
+          handlers: string[];
+          handler: string;
+          max_autonomy: string;
+          autonomy?: string;
+          daily_limit?: number;
+          updated_by?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          kind?: string;
+          channel?: string;
+          handlers?: string[];
+          handler?: string;
+          max_autonomy?: string;
+          autonomy?: string;
+          daily_limit?: number;
+          updated_by?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "control_kinds_updated_by_fkey";
+            columns: ["updated_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      control_proposals: {
+        Row: {
+          id: string;
+          task_id: string;
+          kind: string;
+          subject_type: string;
+          subject_id: string;
+          title: string;
+          body: string;
+          original_title: string | null;
+          original_body: string | null;
+          details: Json;
+          status: string;
+          author_type: string;
+          author: string;
+          model: string | null;
+          reviewed_by: string | null;
+          reviewed_at: string | null;
+          review_note: string | null;
+          edited: boolean;
+          auto_approved: boolean;
+          attempts: number;
+          claimed_at: string | null;
+          executed_at: string | null;
+          execution_ref: string | null;
+          last_error: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          task_id: string;
+          kind: string;
+          subject_type: string;
+          subject_id: string;
+          title: string;
+          body: string;
+          original_title?: string | null;
+          original_body?: string | null;
+          details?: Json;
+          status?: string;
+          author_type: string;
+          author: string;
+          model?: string | null;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          review_note?: string | null;
+          edited?: boolean;
+          auto_approved?: boolean;
+          attempts?: number;
+          claimed_at?: string | null;
+          executed_at?: string | null;
+          execution_ref?: string | null;
+          last_error?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          task_id?: string;
+          kind?: string;
+          subject_type?: string;
+          subject_id?: string;
+          title?: string;
+          body?: string;
+          original_title?: string | null;
+          original_body?: string | null;
+          details?: Json;
+          status?: string;
+          author_type?: string;
+          author?: string;
+          model?: string | null;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          review_note?: string | null;
+          edited?: boolean;
+          auto_approved?: boolean;
+          attempts?: number;
+          claimed_at?: string | null;
+          executed_at?: string | null;
+          execution_ref?: string | null;
+          last_error?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "control_proposals_task_id_fkey";
+            columns: ["task_id"];
+            isOneToOne: false;
+            referencedRelation: "control_tasks";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "control_proposals_kind_fkey";
+            columns: ["kind"];
+            isOneToOne: false;
+            referencedRelation: "control_kinds";
+            referencedColumns: ["kind"];
+          },
+          {
+            foreignKeyName: "control_proposals_reviewed_by_fkey";
+            columns: ["reviewed_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      control_runs: {
+        Row: {
+          id: number;
+          task_id: string | null;
+          kind: string | null;
+          agent: string;
+          model: string | null;
+          outcome: string;
+          input_tokens: number;
+          output_tokens: number;
+          cost_usd: number;
+          duration_ms: number;
+          error: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: number;
+          task_id?: string | null;
+          kind?: string | null;
+          agent: string;
+          model?: string | null;
+          outcome: string;
+          input_tokens?: number;
+          output_tokens?: number;
+          cost_usd?: number;
+          duration_ms?: number;
+          error?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: number;
+          task_id?: string | null;
+          kind?: string | null;
+          agent?: string;
+          model?: string | null;
+          outcome?: string;
+          input_tokens?: number;
+          output_tokens?: number;
+          cost_usd?: number;
+          duration_ms?: number;
+          error?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "control_runs_task_id_fkey";
+            columns: ["task_id"];
+            isOneToOne: false;
+            referencedRelation: "control_tasks";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      control_state: {
+        Row: {
+          id: boolean;
+          paused: boolean;
+          paused_reason: string | null;
+          updated_by: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          id?: boolean;
+          paused?: boolean;
+          paused_reason?: string | null;
+          updated_by?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          id?: boolean;
+          paused?: boolean;
+          paused_reason?: string | null;
+          updated_by?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "control_state_updated_by_fkey";
+            columns: ["updated_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      control_tasks: {
+        Row: {
+          id: string;
+          kind: string;
+          subject_type: string;
+          subject_id: string;
+          status: string;
+          attempts: number;
+          available_at: string;
+          claimed_at: string | null;
+          claimed_by: string | null;
+          last_error: string | null;
+          dedupe_key: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          kind: string;
+          subject_type: string;
+          subject_id: string;
+          status?: string;
+          attempts?: number;
+          available_at?: string;
+          claimed_at?: string | null;
+          claimed_by?: string | null;
+          last_error?: string | null;
+          dedupe_key: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          kind?: string;
+          subject_type?: string;
+          subject_id?: string;
+          status?: string;
+          attempts?: number;
+          available_at?: string;
+          claimed_at?: string | null;
+          claimed_by?: string | null;
+          last_error?: string | null;
+          dedupe_key?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "control_tasks_kind_fkey";
+            columns: ["kind"];
+            isOneToOne: false;
+            referencedRelation: "control_kinds";
+            referencedColumns: ["kind"];
+          },
+        ];
+      };
       conversas_adocao: {
         Row: {
           id: string;
@@ -1967,6 +2305,101 @@ export type Database = {
       contact_requests_version: {
         Args: Record<string, never>;
         Returns: number;
+      };
+      control_auto_approve: { Args: Record<string, never>; Returns: number };
+      control_cancel: {
+        Args: { p_proposal: string; p_note?: string };
+        Returns: undefined;
+      };
+      control_claim_executions: {
+        Args: { p_limit?: number };
+        Returns: Database["public"]["Tables"]["control_proposals"]["Row"][];
+      };
+      control_claim_tasks: {
+        Args: {
+          p_handler: string;
+          p_worker: string;
+          p_kinds?: string[];
+          p_limit?: number;
+        };
+        Returns: Database["public"]["Tables"]["control_tasks"]["Row"][];
+      };
+      control_execution_target: { Args: { p_proposal: string }; Returns: Json };
+      control_fail_task: {
+        Args: {
+          p_task: string;
+          p_worker: string;
+          p_error: string;
+          p_retry?: boolean;
+        };
+        Returns: string;
+      };
+      control_finish_execution: {
+        Args: {
+          p_proposal: string;
+          p_ok: boolean;
+          p_ref?: string;
+          p_error?: string;
+        };
+        Returns: string;
+      };
+      control_log_run: {
+        Args: {
+          p_task: string;
+          p_agent: string;
+          p_model: string;
+          p_outcome: string;
+          p_input_tokens?: number;
+          p_output_tokens?: number;
+          p_cost_usd?: number;
+          p_duration_ms?: number;
+          p_error?: string;
+        };
+        Returns: undefined;
+      };
+      control_mark_executed: {
+        Args: { p_proposal: string; p_ref?: string };
+        Returns: undefined;
+      };
+      control_review: {
+        Args: {
+          p_proposal: string;
+          p_decision: string;
+          p_title?: string;
+          p_body?: string;
+          p_note?: string;
+        };
+        Returns: string;
+      };
+      control_scan_animals: { Args: Record<string, never>; Returns: number };
+      control_set_kind: {
+        Args: {
+          p_kind: string;
+          p_autonomy: string;
+          p_handler: string;
+          p_daily_limit: number;
+        };
+        Returns: undefined;
+      };
+      control_set_paused: {
+        Args: { p_paused: boolean; p_reason?: string };
+        Returns: undefined;
+      };
+      control_submit_proposal: {
+        Args: {
+          p_task: string;
+          p_worker: string;
+          p_title: string;
+          p_body: string;
+          p_details?: Json;
+          p_model?: string;
+          p_author_type?: string;
+        };
+        Returns: string;
+      };
+      control_task_context: {
+        Args: { p_task: string; p_worker: string };
+        Returns: Json;
       };
       import_animals: {
         Args: { p_shelter: string; p_rows: Json };
