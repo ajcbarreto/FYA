@@ -23,8 +23,6 @@ async function setup() {
       ],
     );
   await db.query("update profiles set role='admin' where id=$1", [ids.admin]);
-  // Supabase grants table privileges to authenticated by default; RLS and triggers decide.
-  await db.exec("grant insert on animais, canis to authenticated");
   // Accounts older than 48 hours, so only the rule under test flags a listing.
   await db.exec("update profiles set created_at=now()-interval '10 days'");
   const as = async (name, sql, args = []) => {

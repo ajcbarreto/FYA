@@ -63,9 +63,7 @@ test("restoring an archived individual listing cannot exceed the active limit an
         id,
         email,
       ]);
-    await db.exec(
-      "update profiles set created_at=now()-interval '10 days'; grant insert on animais to authenticated",
-    );
+    await db.exec("update profiles set created_at=now()-interval '10 days'");
     await db.exec("set role authenticated");
     await db.query("select set_config('request.jwt.claim.sub',$1,false)", [
       seller,
