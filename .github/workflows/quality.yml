@@ -16,6 +16,7 @@ jobs:
       - run: npm run db:types
       - run: git diff --exit-code -- lib/supabase/database.types.ts
       - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
 
   browser:
     runs-on: ubuntu-latest

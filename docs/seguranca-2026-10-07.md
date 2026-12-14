@@ -14,7 +14,7 @@ Revisão do código local: autenticação e MFA, Server Actions, endpoints HTTP,
 | Modelo CSV inválido | O ficheiro de exemplo usava `cão`, mas o importador exige `cao`. Corrigido e coberto por teste que importa o próprio modelo. |
 | URL de recuperação dependente de cabeçalhos do pedido | O destino de recuperação era construído a partir de Origin/Host. Passa a usar a origem configurada da aplicação, evitando destinos controlados pelo pedido. A recuperação completa é validada no browser com a caixa de correio local. |
 | Ausência de proteção contra enquadramento e deteção de conteúdo | Acrescentados `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `nosniff`, restrições a `base-uri` e `object-src` e política de referrer. Desativado o cabeçalho de identificação do framework. Esta CSP é parcial e não restringe scripts. |
-| Dependências com avisos conhecidos | Atualizações compatíveis instaladas e versões fixadas no lockfile. Next.js atualizado de 16.3.4 para 16.4.0. A ferramenta CLI shadcn foi movida para desenvolvimento. Auditoria de produção final: zero avisos. |
+| Dependências com avisos conhecidos | Atualizações compatíveis instaladas e versões fixadas no lockfile. Next.js atualizado de 16.3.4 para 16.4.0. A ferramenta CLI shadcn foi movida para desenvolvimento. Auditoria de produção final, a 7 de outubro de 2026: zero avisos (estado posterior em Validação). |
 
 ## Dependências e risco residual
 
@@ -32,7 +32,7 @@ A auditoria completa continua a reportar 9 entradas de gravidade alta exclusivam
 - Os cabeçalhos de segurança foram verificados em respostas HTTP reais.
 - Análise ESLint e verificação TypeScript passaram; os tipos da base foram regenerados sem alterações ao ficheiro gerado.
 - Compilação de produção passou com `npm run build -- --webpack`. O Turbopack falhou no ambiente de execução ao tentar abrir uma porta local (`Operation not permitted`); o comando padrão com Turbopack não ficou validado. A primeira tentativa com Webpack coincidiu com a regeneração de tipos pelos testes de browser; repetida depois dos testes, passou.
-- Auditoria npm de produção: 0 avisos. Auditoria completa: 9 avisos altos em desenvolvimento.
+- Auditoria npm a 7 de outubro de 2026: produção com 0 avisos; auditoria completa com 9 avisos altos em desenvolvimento. Estes números valem apenas para essa data. A 14 de dezembro de 2026 o mesmo lockfile reportava 4 avisos em produção (1 crítico em `next`, 1 alto em `ws`, 2 moderados em `glob` e `minimatch`) e 23 na auditoria completa. Depois de atualizar `next` e `eslint-config-next` para 16.5.1 e `@sentry/nextjs` para 11.27.0 e de correr `npm audit fix` (sem `--force`), `npm audit --omit=dev` e `npm audit` reportam 0 avisos nessa data. A CI passou a correr `npm audit --omit=dev --audit-level=high`.
 
 ## Ativação
 
