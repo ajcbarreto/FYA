@@ -12,6 +12,7 @@ import {
   Settings,
   FileText,
   PawPrint,
+  Bot,
 } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -58,6 +59,11 @@ export function AdminSidebar({ locale }: AdminSidebarProps) {
       href: `/${locale}/admin/avaliacoes`,
       label: locale === "pt" ? "Moderação de avaliações" : "Review moderation",
       icon: Users,
+    },
+    {
+      href: `/${locale}/admin/controlo`,
+      label: locale === "pt" ? "Centro de controlo" : "Control centre",
+      icon: Bot,
     },
     {
       href: `/${locale}/admin/pilotos`,

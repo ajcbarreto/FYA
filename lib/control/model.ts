@@ -92,6 +92,41 @@ export function proposalStatusLabel(status: string, locale: string) {
   return copy ? pick(copy, locale) : status;
 }
 
+const AUDIT_COPY: Record<string, Copy> = {
+  "proposal.created": { pt: "criou uma proposta", en: "created a proposal" },
+  "proposal.approved": {
+    pt: "aprovou uma proposta",
+    en: "approved a proposal",
+  },
+  "proposal.rejected": {
+    pt: "rejeitou uma proposta",
+    en: "rejected a proposal",
+  },
+  "proposal.executed": {
+    pt: "concluiu uma proposta",
+    en: "completed a proposal",
+  },
+  "proposal.failed": {
+    pt: "falhou ao executar uma proposta",
+    en: "failed to execute a proposal",
+  },
+  "proposal.cancelled": {
+    pt: "cancelou uma proposta",
+    en: "cancelled a proposal",
+  },
+  "control.paused": { pt: "pausou os agentes", en: "paused the agents" },
+  "control.resumed": { pt: "retomou os agentes", en: "resumed the agents" },
+  "kind.updated": {
+    pt: "alterou as definições",
+    en: "changed the settings",
+  },
+};
+
+export function auditActionLabel(action: string, locale: string) {
+  const copy = AUDIT_COPY[action];
+  return copy ? pick(copy, locale) : action;
+}
+
 /** Only https links are rendered as links; anything else is shown as text. */
 export function safeHttpsUrl(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 500) return null;
