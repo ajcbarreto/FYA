@@ -282,12 +282,31 @@ Depois da fase 5 vem a revisão: decidir a compra da placa com base nas velocida
 
 Não vale a pena construir, com a evidência disponível: um «agente diretor» a supervisionar outros agentes ou um enxame de agentes a conversar entre si; envio autónomo de emails, publicações ou mensagens diretas; um assistente sempre ligado com acesso largo a contas, ao estilo do OpenClaw; plataformas de observação auto-alojadas; o Claude Code apontado a um modelo local para programar; recolha automática de contactos pessoais; imagens de animais geradas por IA apresentadas como reais; e um assistente de conversa com utilizadores sem aviso de que é IA. A Anthropic mediu o preço da complexidade: uma estrutura com planeador, gerador e avaliador custou 200 dólares e seis horas onde um agente simples custou 9 dólares e vinte minutos — mais de vinte vezes mais, embora só a versão cara tenha funcionado ([Anthropic](https://www.anthropic.com/engineering/harness-design-long-running-apps)). A complexidade compra-se quando a simplicidade falhou, não antes.
 
+## Atualização: plano Team e placa gráfica NVIDIA
+
+Depois de entregue o relatório, o fundador respondeu a duas das perguntas em aberto: o plano Claude é um plano Team («Pro Team», designação que não consta da tabela de preços; assume-se Team) e o PC tem uma placa gráfica NVIDIA. As duas respostas melhoram o cenário e não alteram a arquitetura nem a ordem das fases.
+
+| Resposta | O que muda | Por confirmar |
+|---|---|---|
+| Plano Team | **Créditos de API incluídos:** 20 dólares por mês por lugar Standard e 100 por lugar Premium, somados para a organização ([Anthropic](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers)). Com o mínimo de dois lugares são pelo menos 40 dólares por mês, acima dos cerca de 30 estimados para os quatro fluxos do centro de controlo. Reclamam-se nas definições de faturação, ligando uma organização da consola da API, e não cobrem o Claude Code | Se os lugares são Standard ou Premium, e se incluem Claude Code |
+| Plano Team | **Produtos geridos disponíveis:** Code Review, PR Steward e Claude Approvals ([Anthropic](https://code.claude.com/docs/en/claude-ship)) e a integração com o Slack ([Anthropic](https://claude.com/docs/claude-tag)). São faturados por utilização, com teto definido pela organização, por isso para cerca de 15 PRs por semana a GitHub Action continua a ser a opção proporcionada | Se compensa ativá-los, depois de medir o consumo na fase 1 |
+| Plano Team | **Proteção de dados:** os planos comerciais, Team incluído, não treinam com código nem pedidos salvo adesão expressa e retêm os dados 30 dias ([Anthropic](https://code.claude.com/docs/en/data-usage)). A reserva feita acima sobre planos de consumidor deixa de se aplicar nos mesmos termos; mantém-se que o processamento não é garantido na UE | Se o acordo de tratamento de dados dos termos comerciais abrange o plano Team tal como contratado |
+| Placa NVIDIA | O modelo indicado, «RTX 3040», não consta das listas da NVIDIA; os mais próximos são a RTX 3050 (6 ou 8 GB), a RTX 3060 (8 ou 12 GB) e a RTX 4060 (8 GB). Em qualquer deles o cenário «só processador» deixa de se aplicar e não é preciso comprar hardware para começar | Modelo exato e memória dedicada da placa |
+
+O modelo local a usar depende da memória da placa. Os valores são os das notas de pesquisa, quase todos estimativas de sites calculadores, e devem ser medidos no próprio PC.
+
+| Memória da placa | Triagem e classificação | Rascunhos | Velocidade indicativa |
+|---|---|---|---|
+| 6 GB | Qwen3.5-4B, inteiro na placa | Qwen3.5-9B, repartido entre placa e RAM | 25 a 40 tokens/s no 4B; 15 a 22 no 9B ([craftrigs](https://craftrigs.pages.dev/guides/8gb-vram-guide-qwen-3-5-9b-setup-benchmarks/)) [resumo] |
+| 8 GB | Qwen3.5-4B, inteiro na placa, com contexto até cerca de 28 mil tokens | Qwen3.5-9B, com ajuste apertado e contexto de cerca de 6 mil tokens | Cerca de 48 tokens/s no 4B e 13 no 9B numa RTX 3050 ([willitrunai](https://willitrunai.com/zh/can-run/qwen-3.5-4b-on-rtx-3050-8gb); [InsiderLLM](https://insiderllm.com/guides/qwen-3-5-9b-setup-guide/)) [estimativa] |
+| 12 GB | Qwen3.5-9B, inteiro na placa | Qwen3.5-9B ou Gemma 4 12B, inteiro na placa | 37 a 55 tokens/s no 9B; cerca de 28 no Gemma 4 12B ([llmrun](https://llmrun.dev/gpu/rtx-3060-12gb?featured=0)) [estimativa] |
+
 ## Perguntas em aberto que mudam a recomendação
 
 | Pergunta | Porque importa |
 |---|---|
-| O PC tem placa gráfica? De que modelo e com quanta memória? Qual o processador, o tipo de RAM (DDR4 ou DDR5) e o sistema operativo? Está ligado 24 horas? | Decide o modelo, a velocidade (de 8 a 55 tokens por segundo) e se a triagem é em lote ou quase imediata |
-| Que plano Claude está ativo: Pro, Max ou Ultra? | O Max e o Ultra incluem 100 e 200 dólares de créditos de API; os limites do Pro podem não chegar para programar e ter tarefas agendadas |
+| Qual é o modelo exato da placa gráfica e quanta memória dedicada tem? Qual o processador, o tipo de RAM (DDR4 ou DDR5) e o sistema operativo? O PC está ligado 24 horas? | Decide o modelo e a velocidade (ver a tabela da atualização acima) e se a triagem é em lote ou quase imediata |
+| Os lugares do plano Team são Standard ou Premium, e incluem Claude Code? | Define os créditos de API (20 ou 100 dólares por lugar) e se o desenvolvimento assistido cabe no plano |
 | Onde está alojada a app e em que plano está o Supabase? | A auditoria não viu o alojamento; as quotas de tarefas agendadas e de filas do Supabase não foram verificadas |
 | Que volumes reais existem: tickets por semana, canis a contactar, publicações por semana, PRs por semana? | Todas as estimativas de custo e de tempo assentam em pressupostos |
 | Qual o resultado de `has_function_privilege` na base real? O build da CI está a passar? | São os dois factos por confirmar na auditoria |
