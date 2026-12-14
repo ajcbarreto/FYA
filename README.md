@@ -80,3 +80,7 @@ Centro de ajuda PT/EN, primeiros passos do canil, cronologia privada, ficha impr
 ## Apoios e donativos
 
 Campanhas, necessidades, promessas privadas e receções confirmadas pelos canis. Pagamentos através de ligações externas; Stripe fica para a fase final. Ver [funcionamento, ativação e limites](docs/entrega-apoios-donativos.md).
+
+## Centro de controlo
+
+Agentes que preparam rascunhos de publicações para redes sociais e respostas a pedidos de contacto, com aprovação em `/pt/admin/controlo`, pausa geral, limites diários e registo de ações. Um worker no PC escreve os rascunhos com um modelo local (Ollama) e só usa o seu próprio token. Ver [funcionamento, segurança e ativação](docs/centro-de-controlo.md).
